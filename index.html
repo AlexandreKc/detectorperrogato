@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<!-- # tope  -->
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Clasificador de imágenes de gatos y perros utilizando MobileNetV2 y TensorFlow.js."
+    >
+
+    <title>Clasificador de Gatos y Perros</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="./css/style.css">
+
+
+
+
+
+    <!-- TensorFlow.js -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"
+        defer
+    ></script>
+    <!-- carga modelo -->
+    <script src="./js/modelo.js" defer></script>
+    <!-- JavaScript camara y imagen -->
+    <script src="./js/app.js" defer></script>
+
+
+
+
+</head>
+
+
+
+
+<!-- cuerpo :P -->
+<body>
+
+    <!-- Encabezado -->
+    <header class="header">
+        <div class="header__content">
+
+            <span class="header__icon" aria-hidden="true">
+                🐱🐶
+            </span>
+
+            <div>
+                <h1>Clasificador de Gatos y Perros</h1>
+
+                <p>
+                    Clasificación de imágenes mediante
+                    MobileNetV2 y TensorFlow.js
+                </p>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-container">
+
+        <!-- Estado del modelo -->
+        <section
+            id="modelStatus"
+            class="status-card status-card--loading"
+            aria-live="polite"
+        >
+            <span
+                id="statusIndicator"
+                class="status-indicator"
+            ></span>
+
+            <p id="statusText">
+                Cargando modelo de Deep Learning...
+            </p>
+        </section>
+
+        <!-- Métodos de entrada -->
+        <section class="input-section">
+
+            <h2>Selecciona una imagen</h2>
+
+            <p class="section-description">
+                Puedes subir una fotografía desde tu dispositivo
+                o utilizar la cámara.
+            </p>
+
+            <div class="input-options">
+
+                <!-- Subir imagen -->
+                <article class="option-card">
+
+                    <div class="option-card__icon" aria-hidden="true">
+                        📁
+                    </div>
+
+                    <h3>Subir imagen</h3>
+
+                    <p>
+                        Selecciona una fotografía en formato JPG,
+                        JPEG o PNG.
+                    </p>
+
+                    <label
+                        for="imageInput"
+                        class="button button--primary"
+                    >
+                        Elegir imagen
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg, image/png"
+                        hidden
+                    >
+
+                </article>
+
+                <!-- Cámara -->
+                <article class="option-card">
+
+                    <div class="option-card__icon" aria-hidden="true">
+                        📷
+                    </div>
+
+                    <h3>Usar cámara</h3>
+
+                    <p>
+                        Activa la cámara del dispositivo y captura
+                        una imagen en tiempo real.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="startCameraButton"
+                        class="button button--secondary"
+                    >
+                        Activar cámara
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Cámara -->
+        <section
+            id="cameraSection"
+            class="camera-section hidden"
+        >
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Cámara en vivo</h2>
+                    <p>Ubica al gato o perro dentro del encuadre.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeCameraButton"
+                    class="icon-button"
+                    aria-label="Cerrar cámara"
+                >
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="camera-frame">
+
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    playsinline
+                    muted
+                ></video>
+
+            </div>
+
+            <div class="camera-actions">
+
+                <button
+                    type="button"
+                    id="captureButton"
+                    class="button button--primary"
+                >
+                    Capturar imagen
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Canvas oculto para capturar la cámara -->
+        <canvas
+            id="captureCanvas"
+            width="100"
+            height="100"
+            hidden
+        ></canvas>
+
+        <!-- Vista previa -->
+        <section
+            id="previewSection"
+            class="preview-section hidden"
+        >
+
+            <h2>Imagen seleccionada</h2>
+
+            <div class="preview-layout">
+
+                <div class="image-container">
+
+                    <img
+                        id="previewImage"
+                        src=""
+                        alt="Vista previa de la imagen seleccionada"
+                    >
+
+                </div>
+
+                <div class="preview-actions">
+
+                    <button
+                        type="button"
+                        id="predictButton"
+                        class="button button--predict"
+                        disabled
+                    >
+                        Analizar imagen
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="button button--outline"
+                    >
+                        Limpiar
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Indicador de procesamiento -->
+        <section
+            id="processingSection"
+            class="processing-section hidden"
+            aria-live="polite"
+        >
+
+            <div class="spinner"></div>
+
+            <p>Analizando imagen...</p>
+
+        </section>
+
+        <!-- Resultado -->
+        <section
+            id="resultSection"
+            class="result-section hidden"
+            aria-live="polite"
+        >
+
+            <h2>Resultado de la clasificación</h2>
+
+            <div class="result-card">
+
+                <div
+                    id="resultEmoji"
+                    class="result-card__emoji"
+                    aria-hidden="true"
+                >
+                    🐾
+                </div>
+
+                <p class="result-card__label">
+                    El modelo predice:
+                </p>
+
+                <h3 id="predictionLabel">
+                    Resultado
+                </h3>
+
+                <p class="result-card__confidence">
+                    Confianza:
+                    <strong id="confidenceValue">0%</strong>
+                </p>
+
+                <div
+                    class="confidence-bar"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                >
+                    <div
+                        id="confidenceBar"
+                        class="confidence-bar__fill"
+                    ></div>
+                </div>
+
+                <div class="probability-grid">
+
+                    <div class="probability-card">
+                        <span>🐱 Gato</span>
+                        <strong id="catProbability">0%</strong>
+                    </div>
+
+                    <div class="probability-card">
+                        <span>🐶 Perro</span>
+                        <strong id="dogProbability">0%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Información del modelo -->
+        <section class="model-info">
+
+            <h2>Información del modelo</h2>
+
+            <div class="metrics-grid">
+
+                <article class="metric-card">
+                    <span>Arquitectura</span>
+                    <strong>MobileNetV2</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span>Accuracy en test</span>
+                    <strong>95.53%</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span>Precision</span>
+                    <strong>94.93%</strong>
+                </article>
+
+                <article class="metric-card">
+                    <span>Recall</span>
+                    <strong>96.17%</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+
+        <p>
+            Proyecto de Deep Learning desarrollado con
+            TensorFlow.js y MobileNetV2.
+        </p>
+
+    </footer>
+
+</body>
+</html>
