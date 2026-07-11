@@ -48,18 +48,9 @@
     <!-- Encabezado -->
     <header class="header">
         <div class="header__content">
-
-            <span class="header__icon" aria-hidden="true">
-                🐱🐶
-            </span>
-
             <div>
-                <h1>Clasificador de Gatos y Perros</h1>
-
-                <p>
-                    Clasificación de imágenes mediante
-                    MobileNetV2 y TensorFlow.js
-                </p>
+                <h1>Clasificación ¿Perro o Gato?</h1>
+                <p>Aplicación web para reconocer si una imagen corresponde a un gato o a un perro utilizando MobileNetV2 y TensorFlow.js.</p>
             </div>
 
         </div>
@@ -67,21 +58,17 @@
 
     <!-- Contenido principal -->
     <main class="main-container">
-
         <!-- Estado del modelo -->
         <section
             id="modelStatus"
             class="status-card status-card--loading"
-            aria-live="polite"
-        >
+            aria-live="polite">
             <span
                 id="statusIndicator"
                 class="status-indicator"
             ></span>
 
-            <p id="statusText">
-                Cargando modelo de Deep Learning...
-            </p>
+            <p id="statusText"> Cargando modelo de Deep Learning... </p>
         </section>
 
         <!-- Métodos de entrada -->
@@ -316,12 +303,12 @@
                 <div class="probability-grid">
 
                     <div class="probability-card">
-                        <span>🐱 Gato</span>
+                        <span class="txt-cardp"><img src="img/iconogato.png" alt="Gato" class="card-gato"> Gato</span>
                         <strong id="catProbability">0%</strong>
                     </div>
 
                     <div class="probability-card">
-                        <span>🐶 Perro</span>
+                        <span class="txt-cardp"><img src="img/iconoperro.png" alt="Perro" class="card-perro"> Perro</span>
                         <strong id="dogProbability">0%</strong>
                     </div>
 

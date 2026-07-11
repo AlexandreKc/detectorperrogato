@@ -23,9 +23,6 @@
     --shadow:
         0 12px 35px rgba(31, 42, 68, 0.10);
 
-    --radius-small: 10px;
-    --radius-medium: 18px;
-    --radius-large: 26px;
 }
 
 * {
@@ -71,8 +68,8 @@ body {
     background:
         linear-gradient(
             135deg,
-            #4d43d7,
-            #6f63ef
+            #140169,
+            #4f4997
         );
 
     color: #ffffff;
@@ -81,7 +78,6 @@ body {
 .header__content {
     display: flex;
     align-items: center;
-    gap: 20px;
 
     width: min(1100px, 100%);
     margin: 0 auto;
@@ -432,23 +428,35 @@ body {
 ============================== */
 
 .result-card {
-    width: min(650px, 100%);
+    width: min(1000px, 100%);
     margin: 20px auto 0;
     padding: 30px;
 
     border-radius: var(--radius-medium);
-    background: var(--surface-soft);
+    background: #cff4ff;
 
     text-align: center;
+
+    border-radius: 20px;
 }
 
 .result-card__emoji {
-    margin-bottom: 10px;
+    display: inline-block;
+
+    padding: 12px 18px;
+
+    margin-bottom: 15px;
+
+    background: #4af182;
+    border-radius: 60px;
+
     font-size: 4rem;
 }
 
 .result-card__label {
-    color: var(--text-secondary);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: black;
 }
 
 .result-card h3 {
@@ -491,7 +499,7 @@ body {
     grid-template-columns:
         repeat(2, minmax(0, 1fr));
 
-    gap: 14px;
+    gap: 300px;
 
     margin-top: 24px;
 }
@@ -501,14 +509,26 @@ body {
     justify-content: space-between;
     gap: 12px;
 
-    padding: 16px;
 
-    border: 1px solid var(--border);
-    border-radius: var(--radius-small);
-
-    background: var(--surface);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px; 
+    padding-right: 60px;
+    background: rgb(74, 189, 255);
 }
-
+.card-perro{
+    width: 90px;
+    height: 90px;
+}
+.card-gato{
+    width: 90px;
+    height: 90px;
+}
+.txt-cardp{
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: black;
+}
 /* ==============================
    Información del modelo
 ============================== */

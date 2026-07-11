@@ -391,7 +391,7 @@ function limpiarSeleccion() {
 
 function manejarErrorCamara(error) {
     console.error(
-        "❌ Error al acceder a la cámara:",
+        "Error al acceder a la cámara:",
         error
     );
 
@@ -466,7 +466,7 @@ async function analizarImagen() {
 
     } catch (error) {
         console.error(
-            "❌ Error durante la predicción:",
+            "Error durante la predicción:",
             error
         );
 
